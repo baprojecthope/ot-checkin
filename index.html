@@ -58,6 +58,13 @@
   }
   button.main:active { background: var(--navy); }
   button.main:disabled { opacity: .45; cursor: default; }
+  button.main.busy:disabled { opacity: 1; background: var(--navy); }
+  button.main.busy::before {
+    content: ''; display: inline-block; width: 18px; height: 18px; margin-right: 10px; vertical-align: -3px;
+    border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
   button.link { background: none; border: 0; color: var(--sub); font-size: 13px; text-decoration: underline; padding: 8px 4px; cursor: pointer; font-family: inherit; }
   .notice { font-size: min(13px, 3.3vw); font-weight: 600; color: var(--navy); line-height: 1.5; text-align: center; margin: 0 0 12px; }
   .notice span { display: block; white-space: nowrap; }   /* 항상 두 줄. 좁은 화면에서는 글자가 조금 작아집니다 */
@@ -322,6 +329,13 @@ $('popOk').addEventListener('click', function () {
   if (popFocus) { popFocus.focus(); popFocus.select(); }
 });
 
+var BTN_TEXT = '출석 및 좌석 확인';
+function busy(on) {
+  var b = $('findBtn');
+  b.disabled = on; b.classList.toggle('busy', on);
+  b.textContent = on ? '확인 중입니다…' : BTN_TEXT;
+}
+
 $('find').addEventListener('submit', function (e) {
   e.preventDefault();
   var name = $('nm').value.trim(), birth = $('bd').value.trim(), code = $('code').value.trim();
@@ -329,9 +343,9 @@ $('find').addEventListener('submit', function (e) {
   if (!validBirth(birth)) { popup('존재하지 않는 날짜입니다.\n생년월일을 다시 확인해 주세요.', $('bd')); return; }
   if (NEED_CODE && !/^\d{6}$/.test(code)) { $('findMsg').textContent = '현장 코드 6자리를 입력해 주세요.'; return; }
   if (!$('agree').checked) { $('findMsg').textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
-  $('findBtn').disabled = true; $('findMsg').textContent = '';
+  busy(true); $('findMsg').textContent = '';
   api('enter', name, birth, code).then(function (d) {
-    $('findBtn').disabled = false; $('findMsg').textContent = '';
+    busy(false); $('findMsg').textContent = '';
     if (!d || !d.ok) { $('findMsg').textContent = (d && d.reason) || '처리하지 못했습니다. 다시 시도해 주세요.'; return; }
     $('bd').value = ''; $('code').value = '';
     $('find').hidden = true; $('view').hidden = false;
@@ -341,7 +355,7 @@ $('find').addEventListener('submit', function (e) {
     $('doneBox').innerHTML = '출석 완료 (' + d.checkedAt + ')<span>오후 1시 50분까지 자리에 착석해주세요.</span>';
     window.scrollTo(0, 0);
   }).catch(function () {
-    $('findBtn').disabled = false;
+    busy(false);
     $('findMsg').textContent = '연결이 불안정합니다. 다시 시도해 주세요.';
   });
 });
