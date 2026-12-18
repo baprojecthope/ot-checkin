@@ -59,7 +59,8 @@
   button.main:active { background: var(--navy); }
   button.main:disabled { opacity: .45; cursor: default; }
   button.link { background: none; border: 0; color: var(--sub); font-size: 13px; text-decoration: underline; padding: 8px 4px; cursor: pointer; font-family: inherit; }
-  .notice { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.5; text-align: center; margin: 0 0 12px; word-break: keep-all; }
+  .notice { font-size: min(13px, 3.3vw); font-weight: 600; color: var(--navy); line-height: 1.5; text-align: center; margin: 0 0 12px; }
+  .notice span { display: block; white-space: nowrap; }   /* 항상 두 줄. 좁은 화면에서는 글자가 조금 작아집니다 */
   .msg { font-size: 14px; font-weight: 600; color: var(--warn); margin-top: 12px; min-height: 20px; text-align: center; }
 
   .hello { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
@@ -130,7 +131,7 @@
         </ul>
         <label class="agree"><input type="checkbox" id="agree"> 위 내용에 동의합니다</label>
       </div>
-      <p class="notice">출석 시간이 기록되므로 본인의 이름과 생년월일만 입력하시기 바랍니다.</p>
+      <p class="notice"><span>출석 시간이 기록되므로</span><span>본인의 이름과 생년월일만 입력하시기 바랍니다.</span></p>
       <button class="main" id="findBtn" type="submit">출석하고 내 좌석 확인</button>
       <div class="msg" id="findMsg" role="status"></div>
     </div>
