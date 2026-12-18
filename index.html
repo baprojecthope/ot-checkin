@@ -138,7 +138,7 @@
     <div class="card">
       <div class="hello">
         <div class="tile" aria-hidden="true"><i class="ic ic-2"></i></div>
-        <div><b id="name"></b><span>삼성서울병원의 새 가족이 되신 것을 환영합니다</span></div>
+        <div><b id="name"></b><span>삼성서울병원 신입간호사 여러분을 환영합니다</span></div>
       </div>
       <div class="seat-box">
         <div class="label">내 좌석</div>
@@ -312,7 +312,7 @@ $('find').addEventListener('submit', function (e) {
     if (!d || !d.ok) { $('findMsg').textContent = (d && d.reason) || '처리하지 못했습니다. 다시 시도해 주세요.'; return; }
     $('bd').value = ''; $('code').value = '';
     $('find').hidden = true; $('view').hidden = false;
-    $('name').textContent = name + ' 님';
+    $('name').textContent = name + ' 선생님';
     $('seat').innerHTML = d.zone + '<small>구역</small>' + d.row + '<small>열</small>' + d.num + '<small>번</small>';
     drawMap(d.layout, d);
     $('doneBox').innerHTML = '출석 완료<span>' + d.checkedAt + ' 확인되었습니다. 좌석에 앉아 주세요.</span>';
