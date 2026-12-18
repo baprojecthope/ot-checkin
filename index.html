@@ -218,12 +218,31 @@ function api(fn, a, b, c) {
   if (HOSTED) return new Promise(function (res, rej) {
     google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](a, b, c);
   });
-  // text/plain 으로 보내야 브라우저가 사전 확인 요청 없이 바로 전송합니다. 쿠키는 보내지 않습니다.
+  return post(JSON.stringify({ name: a, birth: b, code: c }), RETRIES);
+}
+
+// text/plain 으로 보내야 브라우저가 사전 확인 요청 없이 바로 전송합니다. 쿠키는 보내지 않습니다.
+// 한꺼번에 몰려 서버가 답을 못 주면 자동으로 다시 보냅니다. 기다리는 시간은 1~2초에서 시작해 점점 늘어납니다(최대 5번).
+// 같은 사람을 여러 번 보내도 출석 시각은 처음 것이 유지됩니다.
+var RETRIES = 5;
+function post(body, left) {
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : 0;
   return fetch(API_URL, {
     method: 'POST', credentials: 'omit', redirect: 'follow',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ name: a, birth: b, code: c })
-  }).then(function (r) { return r.json(); });
+    body: body, signal: ctl ? ctl.signal : undefined
+  }).then(function (r) { clearTimeout(timer); return r.json(); }).then(function (d) {
+    if (d && d.retry && left > 0) throw new Error('retry');
+    return d;
+  }).catch(function (e) {
+    clearTimeout(timer);
+    if (left <= 0) throw e;
+    $('findMsg').textContent = '접속이 많습니다. 자동으로 다시 시도하는 중입니다…';
+    var wait = 1000 * Math.pow(1.6, RETRIES - left) * (1 + Math.random() * 1.5);
+    return new Promise(function (res) { setTimeout(res, wait); })
+      .then(function () { return post(body, left - 1); });
+  });
 }
 
 function $(id) { return document.getElementById(id); }
@@ -308,7 +327,7 @@ $('find').addEventListener('submit', function (e) {
   if (!$('agree').checked) { $('findMsg').textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
   $('findBtn').disabled = true; $('findMsg').textContent = '';
   api('enter', name, birth, code).then(function (d) {
-    $('findBtn').disabled = false;
+    $('findBtn').disabled = false; $('findMsg').textContent = '';
     if (!d || !d.ok) { $('findMsg').textContent = (d && d.reason) || '처리하지 못했습니다. 다시 시도해 주세요.'; return; }
     $('bd').value = ''; $('code').value = '';
     $('find').hidden = true; $('view').hidden = false;
