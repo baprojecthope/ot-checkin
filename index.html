@@ -44,6 +44,7 @@
     margin-bottom: 16px; background: #fff; color: var(--text); font-family: inherit; outline: none;
   }
   input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-20); }
+  #nm { text-align: center; font-weight: 600; }
   input.digits { text-align: center; letter-spacing: 6px; font-size: 20px; font-weight: 600; }
   .consent { font-size: 12px; color: var(--sub); line-height: 1.6; background: var(--blue-08); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
   .consent strong { color: var(--navy); font-size: 13px; }
@@ -124,7 +125,6 @@
           <li>항목: 이름, 생년월일, 출석 시각</li>
           <li>목적: 본인 확인, 좌석 안내, 출석 확인</li>
           <li>보유 기간: 행사 종료 후 지체 없이 파기</li>
-          <li>동의하지 않을 수 있으며, 이 경우 안내 데스크에서 직접 확인받으실 수 있습니다.</li>
         </ul>
         <label class="agree"><input type="checkbox" id="agree"> 위 내용에 동의합니다</label>
       </div>
@@ -157,7 +157,7 @@
       </div>
     </div>
 
-    <button class="link" id="back" type="button">다른 이름으로 다시 조회</button>
+    <button class="link" id="back" type="button">홈 화면으로 이동</button>
   </div>
 </main>
 
@@ -324,8 +324,10 @@ $('find').addEventListener('submit', function (e) {
 });
 
 $('back').addEventListener('click', function () {
-  $('nm').value = '';
+  $('nm').value = ''; $('bd').value = ''; $('code').value = '';
+  $('agree').checked = false; $('findMsg').textContent = '';
   $('view').hidden = true; $('find').hidden = false;
+  window.scrollTo(0, 0);
 });
 
 $('codeWrap').hidden = !NEED_CODE;
