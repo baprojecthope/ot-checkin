@@ -11,7 +11,7 @@
   :root {
     --blue: #1447f5; --blue-20: #d0dafd; --blue-08: #eef2fe; --navy: #17279b;
     --bg: #f3f5fa; --card: #ffffff; --text: #111827; --sub: #5b6577;
-    --line: #e2e6ee; --seat: #d3daea; --warn: #d42a31; --red-20: #fedbdc;
+    --line: #d0d6e2; --line-strong: #aab4c8; --seat: #d3daea; --warn: #d42a31; --red-20: #fedbdc;
   }
   * { box-sizing: border-box; }
   body {
@@ -36,11 +36,11 @@
   .ic-8 { background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACABAMAAAAxEHz4AAAAMFBMVEWCZP+CZP+CZP+CZP+CZP+CZP+CZP+CZP+CZP+CZP+CZP+CZP+CZP+CZP+CZP+CZP++1qz5AAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAAphJREFUeNrtV7FOVUEQBd57gBIT6KQwoSKBwlBLYuileLHWwA+QwA9o+AEC/AAEPkAS6Z8FluTFQiuERAtp2C0oRHnMsuu+u3f33p2dAQst9pSzd87d3Zk5MzswkJGRkfFfY3BCIzQZyzib4PirxoJvaRjLCZvhTGmEBMYCbIJToRESGMsFfwdSKRkSgN7ATSbIBJkgE2SCTJAJQgKuf+M0TiDmmPPJhv46QqDkOe8MK2aYiBEo9YXj/0IJjADUEe0/Y/1VdUKxRrVH+Y9I+ynItm9ugrQMsJ72b53Zwyp5M+Xbh7rOvpwMYMf9aRXb2fVCIoA7hb/arq5NqoLh1xRK8Mb5H9YX5x3DD8x/UVl/iMf7tVv+HPd/5n6BZFy5wfex5cfumn4jhxwqr2irvjrsAthDr7mJBkmvdftryUB7f2lXdveOl2reOcPa3nCn20+n6mx504G9U0ToI1UsLta9wPxUEDniyYXdLHwPrKNAZakvWIZBblYeKdLUCUv0GubCQVSSbUnqALZ5otnStQ0/K8YxELDGlW1d2+JDdV9Aq5Wve7KWrjuHd3mazl/XTNN3e9y+zO97PkbX/86/1U03EjLtO+lGQhaeVlFeiaYaDUsk4nhlxQdtJBSKRoM1EgqFAGONhIJrAUgjodDsev6RRkKhbDRII+Eprzk91bLjKEeBI2JoQATLH0ZWSjK+ZPrjkHecPbZoFwPZnGskrCGxbBv9SaFdsyzzKrj/vzVsT1QF1088wxkSLZ7ER8UyLt8IgociHvUiM8QBdQQho3k3aIdEEKQ8vZXxUdFWB1yRUXgkkFHxz5AoPtFpAErEw20UQjISoSNgC9WoHiMTn+MKOKsuGQQPEhq8uMsphvF7rmVkZGT8a9wC2hYqHhXevngAAAAASUVORK5CYII=); }
   .bar { height: 4px; background: var(--blue); }
   main { max-width: 480px; margin: 0 auto; padding: 16px 16px 40px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 12px; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 12px; }
   .label { font-size: 13px; font-weight: 600; color: var(--sub); margin-bottom: 8px; }
   label.label { display: block; }
   input {
-    width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; font-size: 18px;
+    width: 100%; border: 2px solid var(--line-strong); border-radius: 12px; padding: 14px; font-size: 18px;
     margin-bottom: 16px; background: #fff; color: var(--text); font-family: inherit; outline: none;
   }
   input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-20); }
