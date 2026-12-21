@@ -389,7 +389,7 @@ $('find').addEventListener('submit', function (e) {
     $('name').textContent = name + ' 선생님';
     $('seat').innerHTML = d.zone + '<small>구역</small>' + d.row + '<small>열</small>' + d.num + '<small>번</small>';
     drawMap(d.layout, d);
-    $('doneBox').innerHTML = '출석 완료 (' + d.checkedAt + ')<span>아래 콘텐츠를 즐겨주신 뒤,<br>오후 1시 50분까지 좌석에 맞춰 착석해주세요.</span>';
+    $('doneBox').innerHTML = '출석 완료 (' + d.checkedAt + ')<span>아래 콘텐츠를 즐겨주신 뒤,<br><b style="font-weight:800">오후 1시 50분</b>까지 좌석에 맞춰 착석해주세요.</span>';
     window.scrollTo(0, 0);
   }).catch(function () {
     busy(false);
