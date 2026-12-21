@@ -92,10 +92,13 @@
   .guide-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; font-family: inherit; }
   .guide { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
   .guide-hint { display: block; font-size: 12px; color: var(--sub); margin-top: 8px; text-align: center; }
-  .zoom { position: fixed; inset: 0; background: rgba(10,18,60,.92); z-index: 20; overflow: auto; -webkit-overflow-scrolling: touch; }
-  .zoom img { display: block; width: 900px; max-width: none; height: auto; margin: 64px 16px 24px; border-radius: 12px; }
+  .zoom { position: fixed; inset: 0; background: rgba(10,18,60,.96); z-index: 20; overflow: hidden; cursor: zoom-out; }
+  .zoom img { position: absolute; top: 50%; left: 50%; display: block; width: auto; height: auto; max-width: 100vw; max-height: 100vh; max-width: 100dvw; max-height: 100dvh; transform: translate(-50%, -50%); }
+  /* 휴대폰을 세로로 들고 있으면 사진을 90도 돌려 화면에 꽉 채웁니다 (폰을 눕혀서 보기) */
+  @media (orientation: portrait) {
+    .zoom img { max-width: 100vh; max-height: 100vw; max-width: 100dvh; max-height: 100dvw; transform: translate(-50%, -50%) rotate(90deg); }
+  }
   .zoom-close { position: fixed; top: 12px; right: 12px; z-index: 21; border: 0; border-radius: 999px; padding: 12px 20px; font-size: 15px; font-weight: 700; background: #fff; color: var(--navy); cursor: pointer; font-family: inherit; }
-  @media (min-width: 960px) { .zoom img { margin: 64px auto 24px; } }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--sub); margin-top: 12px; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   .block-text.mine, .row-text.mine { fill: var(--blue); font-weight: 800; }
@@ -180,7 +183,7 @@
       <div class="label">콘텐츠 위치 안내</div>
       <button class="guide-btn" id="guideBtn" type="button" aria-label="콘텐츠 위치 안내도 크게 보기">
         <img class="guide" id="guideImg" alt="신입간호사 OT 콘텐츠 위치 안내도">
-        <span class="guide-hint">안내도를 누르면 크게 볼 수 있어요</span>
+        <span class="guide-hint">안내도를 누르면 가로 화면으로 크게 볼 수 있어요</span>
       </button>
     </div>
 
@@ -402,7 +405,6 @@ function zoomOpen() {
   $('zoomImg').alt = $('guideImg').alt;
   $('zoom').hidden = false;
   document.body.style.overflow = 'hidden';
-  $('zoom').scrollTop = 0; $('zoom').scrollLeft = 0;
   $('zoomClose').focus();
 }
 function zoomShut() {
@@ -416,7 +418,7 @@ $('guideImg').addEventListener('error', function () { $('guideCard').hidden = tr
 $('guideImg').src = (HOSTED ? 'https://baprojecthope.github.io/ot-checkin/' : '') + 'guide.jpg?v=' + Math.floor(Date.now() / 300000);
 $('guideBtn').addEventListener('click', zoomOpen);
 $('zoomClose').addEventListener('click', zoomShut);
-$('zoom').addEventListener('click', function (e) { if (e.target === $('zoom')) zoomShut(); });
+$('zoom').addEventListener('click', zoomShut);
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zoomShut(); });
 
 $('back').addEventListener('click', function () {
